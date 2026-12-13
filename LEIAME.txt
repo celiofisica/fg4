@@ -1,0 +1,13 @@
+Apostila de Física Geral IV (Física Moderna) - projeto LaTeX
+
+Como usar no Overleaf:
+1. New Project > Upload Project e escolha este .zip.
+2. Compilador: pdfLaTeX (padrão do Overleaf). O documento principal é main.tex.
+
+Estrutura:
+- main.tex: preâmbulo, capa, prefácio, sumário e a ordem dos capítulos.
+- capitulos/cap01.tex a cap16.tex e apendiceA.tex a apendiceE.tex: o texto.
+- figuras/: as 20 figuras, desenhadas em TikZ, pgfplots e circuitikz (sem imagens externas).
+  Cada figura é incluída no capítulo com \input{figuras/nome}. Para tirar uma, apague essa linha.
+
+A caixa azul "A pergunta" de cada capítulo é o ambiente pergunta, definido em main.tex.

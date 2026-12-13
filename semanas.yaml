@@ -1,0 +1,859 @@
+# =====================================================================
+#  DADOS DO APP DE FÍSICA GERAL IV (FÍSICA MODERNA)
+# =====================================================================
+#  Este é o ÚNICO arquivo que você precisa editar no dia a dia.
+#  O app (app.py) lê tudo daqui. Depois de editar, faça commit no GitHub:
+#  o Streamlit Cloud atualiza o app sozinho em um ou dois minutos.
+#
+#  Regras rápidas de YAML:
+#   - Recuo (espaços no início da linha) importa. Use espaços, nunca TAB.
+#   - Texto entre aspas: "assim". Link vazio = "" (o app avisa que falta).
+#   - Linhas que começam com # são comentários e o app ignora.
+#   - Datas no formato dia/mês/ano: "15/03/2027".
+# =====================================================================
+
+disciplina:
+  nome: "Física Geral IV – Física Moderna"
+  curso: "Engenharias – Ifes Campus Vitória"
+  periodo: ""            # ex.: "2027/1"
+  professor: ""          # ex.: "Prof. Fulano"
+
+  # Data da SEGUNDA-FEIRA da semana 1 (ex.: "01/03/2027").
+  # Preenchida, o app abre sozinho na semana atual.
+  inicio_semestre: ""
+
+  # Link do PDF da apostila (Drive ou Overleaf com link de leitura).
+  link_apostila: ""
+
+  # Links de entrega PADRÃO. Se você usa UM formulário para o semestre todo,
+  # cole aqui e deixe os links das semanas vazios: o app usa estes.
+  # Se VAV e DALET forem o mesmo formulário, cole o mesmo link nos dois.
+  link_entrega_padrao:
+    vav: ""
+    dalet: ""
+
+# ---------------------------------------------------------------------
+#  Texto da página "Como entregar" (Markdown). Edite à vontade.
+# ---------------------------------------------------------------------
+como_entregar: |
+  ### A regra de ouro
+  As atividades **VAV** e **DALET** são feitas a partir dos vídeos da semana e
+  **cada uma é entregue no seu próprio link de entrega**, que aparece na página
+  da semana. A tarefa precisa estar **escrita à mão** num caderno dedicado e
+  **escaneada em PDF**. Tarefas só digitais (texto digitado, Google Docs, Canva,
+  slides) **não são contabilizadas**, mesmo que você tenha usado IA para resumir
+  os vídeos: nesse caso, copie à mão.
+
+  **Por que à mão?** Um resumo feito por IA pode ser entregue sem que o vídeo
+  tenha sido assistido. Ao escrever à mão você precisa ler, organizar e passar o
+  conteúdo pela cabeça, e é isso que gera aprendizado.
+
+  ### Perguntas de controle
+  Cada vídeo tem uma **pergunta de controle** sobre um detalhe de um momento
+  específico (o minuto aproximado está indicado). Responda à mão, **no início da
+  VAV**, as perguntas dos vídeos V.1 e V.2 da semana e, **no início da DALET**, a
+  pergunta do vídeo D.1. Elas pedem detalhes do próprio vídeo, que um resumo
+  costuma deixar de fora.
+
+  ### Passo a passo
+  1. Leia o capítulo da semana na apostila e no livro-texto (sugestão: Halliday, vol. 4).
+  2. Assista aos vídeos 2 ou 3 vezes; depois, pausando e voltando nos trechos difíceis.
+  3. Assista mais uma vez com papel e caneta, anotando os nomes e as definições.
+  4. Faça a atividade **à mão** no caderno, começando pelas respostas às perguntas
+     de controle. No topo da folha escreva: nome, turma, semana e qual atividade é
+     (VAV ou DALET).
+  5. Escaneie as folhas em **um PDF** (app de scanner do celular ou do Google Drive).
+  6. Suba o PDF numa conta **sua** e deixe o link **aberto a qualquer pessoa com o link**.
+  7. Cole o link no formulário de entrega daquela semana: o da VAV no link da VAV,
+     o da DALET no link da DALET.
+
+  ### Atenção
+  - Todo link enviado tem de ser **seu** (e-mail em seu nome). Se a atividade foi feita
+    em grupo, cada um copia à mão no próprio caderno e envia em seu nome.
+  - O professor **não avisa** se o link abre. Link que não abre conta como **não entregue**.
+    Teste o link numa janela anônima antes de enviar.
+  - Atrasou? Na recuperação paralela você faz a atividade que faltou e entrega
+    **no formulário daquela mesma semana**.
+
+  ### Atividade VAV (vídeos V.1 e V.2): escolha uma forma
+  - **a)** Citar e definir as variáveis físicas apresentadas no vídeo.
+  - **b)** Enunciar e resolver um exercício análogo.
+  - **c)** Resolver exercícios em grupo de no máximo 3 alunos; cada um copia a
+    solução à mão no próprio caderno.
+  - **d)** Em grupo de no máximo 3, fazer uma breve apresentação em forma de banner,
+    desenhado à mão, definindo as grandezas físicas do vídeo.
+  - **e)** Reproduzir, quando possível, o experimento da apostila da semana e registrar
+    à mão as medidas e a análise; fotos da montagem podem ir junto no PDF.
+
+  ### Atividade DALET (vídeo D.1): escolha uma forma
+  Assista ao vídeo ao menos uma vez e anote o tempo das cenas com referência clara a um
+  conceito físico (não precisa ser o tema da semana). Volte em cada tempo anotado e
+  descreva a cena em até duas linhas.
+  - **a)** Citar e definir as variáveis físicas do vídeo, indicando o tempo e falando da cena.
+  - **b)** Em grupo de no máximo 3, um banner desenhado à mão citando e definindo as
+    variáveis físicas, com o tempo e a cena.
+
+# ---------------------------------------------------------------------
+#  SEMANAS
+#  Para cada semana você preenche:
+#    data_entrega  -> prazo da VAV/DALET (ex.: "12/03/2027")
+#    entrega.vav   -> link do formulário de entrega da VAV desta semana
+#    entrega.dalet -> link do formulário de entrega da DALET desta semana
+#  Vazio = o app usa o link padrão lá de cima; se ele também estiver vazio,
+#  o app mostra "link de entrega ainda não disponível".
+#  Para trocar um vídeo, troque o url (e o título/canal/duração).
+#  idioma: "EN" mostra o aviso "em inglês, ative as legendas".
+#  pergunta: pergunta de controle do vídeo (detalhe de um minuto específico).
+#  Se trocar o vídeo, troque ou apague a pergunta dele.
+# ---------------------------------------------------------------------
+semanas:
+
+  - numero: 1
+    capitulo: 1
+    titulo: "Em 1900 diziam que a física estava pronta. O que faltava?"
+    data_entrega: ""       # prazo da VAV e da DALET desta semana
+    entrega:
+      vav: ""              # link de entrega da VAV
+      dalet: ""            # link de entrega da DALET
+    topicos:
+      - "Ondas eletromagnéticas: equações de Maxwell e velocidade da luz"
+      - "O espectro eletromagnético"
+      - "As “nuvens” de Kelvin: o éter e a radiação do corpo negro"
+      - "Espectros de linhas: o que a física clássica não explica"
+    experimento: "E1 – Espectroscópio de CD"
+    resumo: |
+      Por volta de 1900 a física clássica explicava muita coisa. Maxwell mostrou que a luz é uma onda eletromagnética e que rádio, infravermelho, visível, ultravioleta e raios X são a mesma coisa, com comprimentos de onda diferentes.
+
+      Mas Lord Kelvin apontou "duas nuvens": o éter, que o experimento de Michelson e Morley não encontrava, e a radiação térmica, que a teoria previa errado. Dessas duas nuvens nasceram a relatividade e a física quântica, o assunto do semestre inteiro.
+
+      Havia ainda outro mistério: um gás quente emite só algumas cores, em linhas finas, e cada elemento tem as suas, como uma impressão digital (Fraunhofer, Kirchhoff e Bunsen). A explicação vem no capítulo 14. Nesta semana você aprende a ver espectros com um espectroscópio feito com um pedaço de CD.
+    formulas:              # LaTeX, entre aspas simples
+      - 'c = \lambda f'
+      - 'd\,\operatorname{sen}\theta = m\lambda'
+    videos:
+      vav:
+        - codigo: "V.1.1"
+          titulo: "Física - Ondas e luz: ondas e espectro eletromagnético"
+          canal: "Como é bom ser nerd - Pura Física"
+          duracao: "28 min"
+          url: "https://www.youtube.com/watch?v=coVfbENnzlM"
+          pergunta: "Por volta de 10:20, que \"palavra\" o professor forma com as iniciais das faixas do espectro para decorar a ordem? O que cresce nessa ordem?"
+        - codigo: "V.2.1"
+          titulo: "Como Construir um Espectroscópio Caseiro"
+          canal: "ASTUTOS-UFS"
+          duracao: "8 min"
+          url: "https://www.youtube.com/watch?v=4kpCP7dQmPw"
+          pergunta: "Por volta de 4:05, que objeto a apresentadora sugere para fazer uma fenda melhor, e por que a fenda fina ajuda? Em 8:10, de que lâmpada é o espectro mostrado?"
+      dalet:
+        - codigo: "D.1.1"
+          titulo: "Introdução à Física Moderna (Moderna vídeo 1)"
+          canal: "Clareando a Física"
+          duracao: "11 min"
+          url: "https://www.youtube.com/watch?v=C8oZhr_Yc7Q"
+          pergunta: "Por volta de 5:45, sobre o que ficava a mesa do interferômetro de Michelson e Morley, e que exemplo a autora dá do tipo de perturbação a evitar?"
+
+  - numero: 2
+    capitulo: 2
+    titulo: "Por que a bolha de sabão tem cores?"
+    data_entrega: ""       # prazo da VAV e da DALET desta semana
+    entrega:
+      vav: ""              # link de entrega da VAV
+      dalet: ""            # link de entrega da DALET
+    topicos:
+      - "Superposição e coerência"
+      - "Experimento de Young da fenda dupla"
+      - "Interferência em filmes finos"
+      - "Interferômetros (Michelson, LIGO)"
+    experimento: "E2 – Comprimento de onda do laser com uma régua"
+    resumo: |
+      Se a luz é onda, duas ondas que se encontram podem se reforçar ou se cancelar. Thomas Young mostrou isso em 1801: a luz que passa por duas fendas forma franjas claras e escuras numa parede.
+
+      Numa película fina, como a bolha de sabão, a luz refletida na face de fora e a refletida na face de dentro percorrem caminhos diferentes. Cada espessura reforça uma cor e apaga outra, e por isso aparecem cores que não estão no material. O topo escuro de uma bolha prestes a estourar é a região muito mais fina que o comprimento de onda, onde as duas reflexões se cancelam.
+
+      Os interferômetros, como o de Michelson e o LIGO, usam esse mesmo princípio. No experimento da semana, uma régua metálica vira rede de difração para medir o comprimento de onda de um laser.
+    formulas:              # LaTeX, entre aspas simples
+      - 'y_m \approx \frac{m\lambda L}{d}'
+      - '2nt = \left(m + \tfrac{1}{2}\right)\lambda'
+    videos:
+      vav:
+        - codigo: "V.1.2"
+          titulo: "Ondas e luz: Experimento de Young da dupla fenda"
+          canal: "Como é bom ser nerd - Pura Física"
+          duracao: "20 min"
+          url: "https://www.youtube.com/watch?v=GuJBuA-a7l8"
+          pergunta: "Por volta de 3:07, a foto real do padrão de interferência de Young mostrada foi feita com luz de que cor? Como Young chamou o ponto mais brilhante no centro?"
+        - codigo: "V.2.2"
+          titulo: "Soap Film Demonstrations"
+          canal: "FlinnScientific"
+          duracao: "10 min"
+          url: "https://www.youtube.com/watch?v=52wVrtA5krY"
+          pergunta: "Por volta de 3:30, ao erguer a armação feita de garrafa de refrigerante, o apresentador esperava um cilindro. Que forma a película de sabão assume de fato, e por quê?"
+          idioma: "EN"
+      dalet:
+        - codigo: "D.1.2"
+          titulo: "Space Today TV Ep. 128 – A detecção das ondas gravitacionais"
+          canal: "Space Today"
+          duracao: "34 min"
+          url: "https://www.youtube.com/watch?v=r5UIDnlZumc"
+          pergunta: "Por volta de 9:55, qual o comprimento de cada braço do interferômetro do LIGO? Em 10:30, a que tamanho o apresentador compara a variação de comprimento medida?"
+
+  - numero: 3
+    capitulo: 3
+    titulo: "Dá para medir a trilha de um CD com um laser?"
+    data_entrega: ""       # prazo da VAV e da DALET desta semana
+    entrega:
+      vav: ""              # link de entrega da VAV
+      dalet: ""            # link de entrega da DALET
+    topicos:
+      - "Difração por fenda simples"
+      - "Difração por abertura circular e critério de Rayleigh"
+      - "Redes de difração"
+      - "Dispersão e poder de resolução"
+    experimento: "E3 – Passo da trilha de CD e DVD"
+    resumo: |
+      Uma estrutura periódica difrata a luz em ângulos que dependem do seu período. É a mesma conta do espectroscópio do capítulo 1, usada ao contrário: em vez de medir o comprimento de onda com uma rede conhecida, medimos a rede com um comprimento de onda conhecido.
+
+      A ideia nova aqui é de método: uma medida indireta pode ser mais precisa que uma direta. Ninguém enxerga 1,6 µm, mas todo mundo enxerga um ponto de luz a vários centímetros do centro. É assim que se mede o espaçamento entre átomos num cristal com raios X (capítulo 10).
+
+      Como os ângulos são grandes, não vale a aproximação sen θ ≈ tg θ: calcule θ pela tangente e só depois tire o seno. No experimento, um laser e uma trena dão o passo da trilha de um CD (1,6 µm) e de um DVD (0,74 µm).
+    formulas:              # LaTeX, entre aspas simples
+      - 'd\,\operatorname{sen}\theta_m = m\lambda'
+      - '\operatorname{tg}\theta_m = \frac{x_m}{L}'
+    videos:
+      vav:
+        - codigo: "V.1.3"
+          titulo: "O que é a DIFRAÇÃO?"
+          canal: "Chama o Físico"
+          duracao: "12 min"
+          url: "https://www.youtube.com/watch?v=nxgX2EV28bo"
+          pergunta: "Por volta de 7:37, que serra o professor cita como exemplo de perda do sinal FM? Em 9:07, que frequência ele adota para a rádio AM e que comprimento de onda obtém?"
+        - codigo: "V.2.3"
+          titulo: "Aula 39 - Redes de difração"
+          canal: "iFísica"
+          duracao: "6 min"
+          url: "https://www.youtube.com/watch?v=b87IUh-hBjc"
+          pergunta: "Por volta de 2:05 a 2:43, quantas fendas por milímetro tem a rede usada, a que posição na régua aparece o 1º máximo e a que distância está a régua?"
+      dalet:
+        - codigo: "D.1.3"
+          titulo: "How are holograms possible?"
+          canal: "3Blue1Brown"
+          duracao: "46 min"
+          url: "https://www.youtube.com/watch?v=EmKQsSDlaa4"
+          pergunta: "Por volta de 9:42, que deslocamento dos objetos já arruína o holograma? E o que a equipe precisou fazer durante a exposição, e por quanto tempo?"
+          idioma: "EN"
+
+  - numero: 4
+    capitulo: 4
+    titulo: "Como o óculos polarizado apaga o reflexo da água?"
+    data_entrega: ""       # prazo da VAV e da DALET desta semana
+    entrega:
+      vav: ""              # link de entrega da VAV
+      dalet: ""            # link de entrega da DALET
+    topicos:
+      - "Luz polarizada e polarizadores"
+      - "Lei de Malus"
+      - "Polarização por reflexão: ângulo de Brewster"
+      - "O paradoxo dos três polarizadores"
+    experimento: "E4 – Lei de Malus com o celular"
+    resumo: |
+      A luz é uma onda transversal: o campo elétrico oscila perpendicular à direção de propagação. A luz do Sol oscila em todas as direções ao acaso, e um polarizador deixa passar só a componente numa direção.
+
+      A luz refletida numa superfície horizontal, como água ou asfalto, sai com o campo preferencialmente horizontal. No ângulo de Brewster ela sai totalmente polarizada. O óculos polarizado tem o eixo vertical e corta exatamente essa componente.
+
+      Há uma surpresa: dois polarizadores cruzados apagam a luz, mas um terceiro colocado entre eles, a 45°, faz a luz voltar (passa I₀/8). No experimento, o sensor de luz do celular (app Phyphox) e uma tela LCD verificam a lei de Malus.
+    formulas:              # LaTeX, entre aspas simples
+      - 'I = I_0 \cos^2\theta'
+      - '\operatorname{tg}\theta_B = n'
+    videos:
+      vav:
+        - codigo: "V.1.4"
+          titulo: "Física - Ondas e luz: Polarização da luz"
+          canal: "Como é bom ser nerd - Pura Física"
+          duracao: "25 min"
+          url: "https://www.youtube.com/watch?v=AiAOFnVq0Yo"
+          pergunta: "Por volta de 7:23, que analogia o professor usa para explicar o filtro polarizador? Em 9:45, como essa mesma analogia mostra que ondas longitudinais não se polarizam?"
+        - codigo: "V.2.4"
+          titulo: "Experimento de física quântica (três polarizadores)"
+          canal: "DOUG.FISICA"
+          duracao: "6 min"
+          url: "https://www.youtube.com/watch?v=0PY3lAdBo2w"
+          pergunta: "Por volta de 1:12, quanto o autor gastou no experimento e com que material? Em 2:13, a que ângulo e em que posição ele põe o terceiro polarizador para a luz voltar a passar?"
+      dalet:
+        - codigo: "D.1.4"
+          titulo: "Como FUNCIONA o CINEMA 3D?"
+          canal: "Chama o Físico"
+          duracao: "15 min"
+          url: "https://www.youtube.com/watch?v=9M3ud6fl1_Y"
+          pergunta: "Por volta de 8:34, que teste com um amigo o professor propõe para mostrar a perda da noção de profundidade? Em 10:12, como é filmado o cinema 3D e com que espaçamento?"
+
+  - numero: 5
+    capitulo: 5
+    titulo: "O que você veria se corresse ao lado de um raio de luz?"
+    data_entrega: ""       # prazo da VAV e da DALET desta semana
+    entrega:
+      vav: ""              # link de entrega da VAV
+      dalet: ""            # link de entrega da DALET
+    topicos:
+      - "O problema do éter e o experimento de Michelson-Morley"
+      - "Os postulados de Einstein"
+      - "Relatividade da simultaneidade"
+      - "Dilatação do tempo"
+    experimento: "E5 – A velocidade da luz com micro-ondas e chocolate"
+    resumo: |
+      Na mecânica de Newton, velocidades se somam. Então a luz teria velocidade c só em relação a um meio, o éter, e a Terra, andando a 30 km/s em volta do Sol, deveria sentir um "vento de éter". Michelson e Morley procuraram esse vento em 1887, com um interferômetro muito sensível, e não acharam nada.
+
+      Einstein, em 1905, tomou esse resultado como lei: a velocidade da luz no vácuo é a mesma para todos os observadores inerciais, e as leis da física são as mesmas em todos os referenciais inerciais. Se c é fixo, são o tempo e o comprimento que têm de ceder, e cai a ideia de tempo absoluto.
+
+      A composição relativística de velocidades garante que ninguém ultrapassa c. No experimento, as ondas estacionárias de um forno de micro-ondas derretem uma barra de chocolate em pontos que dão a velocidade da luz.
+    formulas:              # LaTeX, entre aspas simples
+      - 'c = \lambda f = 2df'
+      - 'u = \frac{u'' + v}{1 + u''v/c^2}'
+    videos:
+      vav:
+        - codigo: "V.1.5"
+          titulo: "FM03 - Dilatação Temporal"
+          canal: "Edward Física"
+          duracao: "15 min"
+          url: "https://www.youtube.com/watch?v=vQdBuh-wn14"
+          pergunta: "Por volta de 10:52, no paradoxo dos gêmeos, a que velocidade viaja o gêmeo B e quanto tempo dura a viagem para o irmão na Terra? Que idade o professor obtém para B?"
+        - codigo: "V.2.5"
+          titulo: "Chocolate e as micro-ondas (LADIF-UFRJ)"
+          canal: "Ladif UFRJ"
+          duracao: "3 min"
+          url: "https://www.youtube.com/watch?v=L__oq_x9RM8"
+          pergunta: "Por volta de 1:16, onde o prato com a barra é colocado antes de medir, e por quê? Em 2:21, que velocidade o vídeo obtém, e com quais λ e f?"
+      dalet:
+        - codigo: "D.1.5"
+          titulo: "O QUE é o TEMPO? (Teoria da Relatividade)"
+          canal: "Tem Ciência"
+          duracao: "16 min"
+          url: "https://www.youtube.com/watch?v=WedzLtqzqUo"
+          pergunta: "Por volta de 9:00, no relógio de luz usado como exemplo, em que consiste cada tique-taque e quantos tique-taques o autor supõe que equivalem a um segundo?"
+
+  - numero: 6
+    capitulo: 6
+    titulo: "Por que o GPS erraria 11 km por dia sem a relatividade?"
+    data_entrega: ""       # prazo da VAV e da DALET desta semana
+    entrega:
+      vav: ""              # link de entrega da VAV
+      dalet: ""            # link de entrega da DALET
+    topicos:
+      - "Transformações de Lorentz"
+      - "Contração do comprimento"
+      - "Os múons que chegam ao solo"
+      - "Momento e energia relativísticos; E = mc²"
+      - "Relatividade e GPS"
+    experimento: "Atividade – Os múons que não deveriam chegar"
+    resumo: |
+      Para Newton, o tempo é absoluto. Mas, se a velocidade da luz é a mesma para todos, um relógio em movimento anda mais devagar visto por quem está parado: é a dilatação do tempo, governada pelo fator de Lorentz γ. A relatividade geral acrescenta outro efeito: um relógio num campo gravitacional mais fraco anda mais depressa.
+
+      No satélite de GPS, o movimento atrasa o relógio uns 7 µs por dia e a gravidade adianta uns 45 µs. O saldo, cerca de 38 µs por dia, vezes a velocidade da luz, dá um erro de cerca de 11 km por dia se ninguém corrigir.
+
+      Esta semana não tem bancada: a atividade analisa os dados (aproximados) de Frisch e Smith, que contaram múons no alto de uma montanha e ao nível do mar. Sem relatividade, só uns 30 de 560 chegariam; chegam uns 410. Do ponto de vista do múon, a explicação é a contração do comprimento.
+    formulas:              # LaTeX, entre aspas simples
+      - '\Delta t = \gamma\,\Delta t_0, \qquad \gamma = \frac{1}{\sqrt{1 - v^2/c^2}}'
+      - 'E = mc^2'
+    videos:
+      vav:
+        - codigo: "V.1.6"
+          titulo: "FM05 - Transformações de Lorentz"
+          canal: "Edward Física"
+          duracao: "16 min"
+          url: "https://www.youtube.com/watch?v=FB8DL6BsEJI"
+          pergunta: "Por volta de 2:10, que situação física o professor usa para obter o fator gama, e em que instante e posição ocorre o primeiro evento?"
+        - codigo: "V.1.6*"
+          titulo: "FM06 - Momento e Energia (complemento, opcional)"
+          canal: "Edward Física"
+          duracao: "19 min"
+          url: "https://www.youtube.com/watch?v=R7FXH6UyZP8"
+          opcional: true
+        - codigo: "V.2.6"
+          titulo: "Time Dilation: An Experiment With Mu-Mesons (1962)"
+          canal: "A/V Geeks 16mm Films"
+          duracao: "36 min"
+          url: "https://www.youtube.com/watch?v=rbzt8gDSYIM"
+          pergunta: "Por volta de 8:20, o que os pesquisadores colocam sobre o cintilador para que alguns múons parem dentro dele, e qual a espessura e a massa citadas?"
+          idioma: "EN"
+      dalet:
+        - codigo: "D.1.6"
+          titulo: "O que a Física Quântica e a Teoria da Relatividade têm a ver com o GPS? (Marcus V. S. Bonança)"
+          canal: "IFGW Play – Unicamp"
+          duracao: "47 min"
+          url: "https://www.youtube.com/watch?v=SqIkMgKRXPM"
+          pergunta: "Por volta de 29:40, que erro de distância o professor associa a um erro de 1 milésimo de segundo no tempo do sinal, e para qual cidade isso poderia mandar você?"
+
+  - numero: 7
+    capitulo: 7
+    titulo: "Por que o ferro em brasa fica vermelho, depois amarelo, depois branco?"
+    data_entrega: ""       # prazo da VAV e da DALET desta semana
+    entrega:
+      vav: ""              # link de entrega da VAV
+      dalet: ""            # link de entrega da DALET
+    topicos:
+      - "Radiação térmica e corpo negro"
+      - "Leis de Stefan-Boltzmann e de Wien"
+      - "A catástrofe do ultravioleta"
+      - "A hipótese de Planck"
+    experimento: "E6 – O filamento obedece a T⁴?"
+    resumo: |
+      Um corpo quente emite radiação, e a cor depende só da temperatura, não do material. Rayleigh e Jeans deram a cada modo de onda a energia média kT, como manda a física clássica. Acertaram nos comprimentos de onda longos, mas a energia total saía infinita: a catástrofe do ultravioleta.
+
+      Em 1900, Planck supôs que a energia de cada modo só vem em pacotes de tamanho hf. Modos de alta frequência exigem pacotes grandes e quase não são excitados, a catástrofe some e a curva bate com os dados. Planck achava que era um truque matemático; era o começo da física quântica.
+
+      Da lei de Planck saem a lei de Wien (onde fica o pico) e a de Stefan-Boltzmann (potência total). Um filamento a 2700 K tem o pico em 1,07 µm, no infravermelho: só uns 5% vira luz visível. O Sol, a 5800 K, tem o pico em 500 nm. No experimento, a própria resistência do filamento serve de termômetro para testar a lei de T⁴.
+    formulas:              # LaTeX, entre aspas simples
+      - '\lambda_{\max} T = 2{,}898 \times 10^{-3}\ \mathrm{m\,K}'
+      - '\frac{P}{A} = \varepsilon\,\sigma T^4'
+    videos:
+      vav:
+        - codigo: "V.1.7"
+          titulo: "Física moderna: Corpo negro"
+          canal: "Como é bom ser nerd - Pura Física"
+          duracao: "33 min"
+          url: "https://www.youtube.com/watch?v=y3LcrKN5qfw"
+          pergunta: "Por volta de 8:00, o gráfico mostra curvas de corpo negro para cinco temperaturas. Quais são elas, e em que cor do espectro fica o pico da curva mais quente?"
+        - codigo: "V.2.7"
+          titulo: "Corpo Negro: Detector Infravermelho numa Lâmpada"
+          canal: "Física na Prática"
+          duracao: ""
+          url: "https://www.youtube.com/watch?v=RvP4PLtnuMM"
+          pergunta: "Por volta de 3:40, o que o detector de infravermelho próximo já mostra enquanto ainda não se vê o filamento brilhar? Que cor o filamento toma logo depois?"
+      dalet:
+        - codigo: "D.1.7"
+          titulo: "Física Quântica para Principiantes 2 – A constante de Planck"
+          canal: "FÍSICA Prof. Daniel"
+          duracao: "11 min"
+          url: "https://www.youtube.com/watch?v=b14ShkNdoKA"
+          pergunta: "Por volta de 4:50, que aparelho do dia a dia o professor cita como aplicação da radiação de corpo negro, explicada em outro vídeo do canal dele?"
+
+  - numero: 8
+    capitulo: 8
+    titulo: "Por que o LED vermelho acende antes do azul?"
+    data_entrega: ""       # prazo da VAV e da DALET desta semana
+    entrega:
+      vav: ""              # link de entrega da VAV
+      dalet: ""            # link de entrega da DALET
+    topicos:
+      - "O fóton: E = hf"
+      - "Energia do fóton e comprimento de onda"
+      - "LED: gap de energia e cor"
+      - "Medindo h com LEDs"
+    experimento: "E7 – A constante de Planck com LEDs"
+    resumo: |
+      Para o eletromagnetismo de Maxwell, a energia da luz depende da amplitude, não da cor. Nada na teoria clássica liga uma cor a uma tensão mínima. O LED mostra essa ligação na bancada: o vermelho começa a brilhar perto de 1,8 V e o azul só perto de 2,6 V.
+
+      Planck (1900) propôs que a energia vem em pacotes E = hf, e Einstein (1905) foi além: a própria luz é feita desses pacotes, os fótons. No LED, o elétron atravessa a junção pn, cai da banda de condução para a de valência e libera um fóton com energia próxima do gap. Gap maior dá luz mais azul e exige tensão maior.
+
+      A medida com um LED só não dá h com precisão, por causa da agitação térmica e da resistência em série. Por isso medimos vários LEDs e ajustamos uma reta da tensão limiar contra 1/λ: a inclinação vale hc/e ≈ 1240 V·nm.
+    formulas:              # LaTeX, entre aspas simples
+      - 'E = hf = \frac{hc}{\lambda}'
+      - 'eV_{\mathrm{lim}} \approx E_g \approx \frac{hc}{\lambda}'
+      - 'V_{\mathrm{lim}} = \frac{hc}{e}\,\frac{1}{\lambda} + V_0'
+    videos:
+      vav:
+        - codigo: "V.1.8"
+          titulo: "Experimento - Medindo a constante de Planck em casa!"
+          canal: "O Mundo Da Ciência"
+          duracao: "7 min"
+          url: "https://www.youtube.com/watch?v=lVltpf3P25c"
+          pergunta: "Por volta de 3:05, quantos LEDs (e de que cores) o autor usa e onde mediu o espectro deles? Em 5:59, que valor de h ele obteve?"
+        - codigo: "V.2.8"
+          titulo: "Física Quântica para Principiantes 3 – O fóton"
+          canal: "FÍSICA Prof. Daniel"
+          duracao: "17 min"
+          url: "https://www.youtube.com/watch?v=-rRUJaK9CEY"
+          pergunta: "Por volta de 7:45, o assistente de Hertz ilumina a placa com luzes de cores diferentes. O que acontece com a luz vermelha, mesmo deixada muito tempo, e com a verde?"
+      dalet:
+        - codigo: "D.1.8"
+          titulo: "Why It Was Almost Impossible to Make the Blue LED"
+          canal: "Veritasium"
+          duracao: "34 min"
+          url: "https://www.youtube.com/watch?v=AF8d72mA41M"
+          pergunta: "Por volta de 16:45, que peça Nakamura acrescentou ao reator MOCVD e para que servia o gás que ela soltava?"
+          idioma: "EN"
+
+  - numero: 9
+    tipo: prova            # semana de prova: sem VAV/DALET
+    titulo: "Revisão e Prova P1 (capítulos 1 a 8)"
+    data_prova: ""         # ex.: "26/04/2027"
+    data_entrega: ""       # prazo do Relatório R1, se quiser mostrar
+    texto: |
+      Semana de revisão e da **Prova P1**, sobre os capítulos 1 a 8: ondas
+      eletromagnéticas, interferência, difração, polarização, relatividade,
+      corpo negro e fóton. Não há VAV nem DALET nesta semana.
+
+      Fica liberada a confecção do **Relatório R1**, sobre um dos experimentos
+      E1 a E7 da apostila.
+
+  - numero: 10
+    capitulo: 9
+    titulo: "Por que a luz vermelha não arranca elétrons, por mais forte que seja?"
+    data_entrega: ""       # prazo da VAV e da DALET desta semana
+    entrega:
+      vav: ""              # link de entrega da VAV
+      dalet: ""            # link de entrega da DALET
+    topicos:
+      - "Efeito fotoelétrico: os fatos experimentais"
+      - "Função trabalho e frequência de corte"
+      - "A explicação de Einstein"
+      - "Fotodetectores"
+    experimento: "E8 – O LED que só enxerga cores mais energéticas"
+    resumo: |
+      Uma luz ultravioleta fraca descarrega uma placa de zinco na hora; um holofote vermelho potente não descarrega nunca. A física clássica previa o contrário. Os experimentos mostram que existe uma frequência mínima, que a energia dos elétrons arrancados não depende da intensidade e que eles saem imediatamente.
+
+      Einstein, em 1905: cada pacote de energia hf é absorvido inteiro por um único elétron. Se hf for menor que a função trabalho φ, nada sai, não importa quantos fótons cheguem. Luz mais intensa é mais fótons, não fótons maiores. Foi por isso que Einstein ganhou o Nobel.
+
+      O mesmo vale para os polarizadores do capítulo 4: um fóton de cada vez passa inteiro ou não passa, com uma probabilidade. É a primeira aparição do acaso quântico no curso. No experimento, um LED usado como detector só gera tensão quando recebe fótons com energia acima do seu gap.
+    formulas:              # LaTeX, entre aspas simples
+      - 'K_{\max} = hf - \varphi = eV_{\mathrm{corte}}'
+    videos:
+      vav:
+        - codigo: "V.1.10"
+          titulo: "EFEITO FOTOELÉTRICO I - Física Moderna #4"
+          canal: "Mundo Nonato"
+          duracao: "13 min"
+          url: "https://www.youtube.com/watch?v=UdrSl3-hjLs"
+          pergunta: "Por volta de 8:40, o professor calcula a frequência de corte de um metal de exemplo. Que função trabalho ele usa, que valor de h e que frequência obtém?"
+        - codigo: "V.2.10"
+          titulo: "Making the most of the photoelectric effect demonstration"
+          canal: "Physics with Simon Poliakoff"
+          duracao: "5 min"
+          url: "https://www.youtube.com/watch?v=qgcrtOaolRM"
+          pergunta: "Por volta de 2:10, o professor explica por que a lanterna UVA de LED não descarrega o eletroscópio. Que fonte funciona (qual comprimento de onda)? E o que acontece se o eletroscópio estiver carregado positivamente?"
+          idioma: "EN"
+      dalet:
+        - codigo: "D.1.10"
+          titulo: "O Efeito Fotoelétrico Explicado (O Nobel de Einstein)"
+          canal: "Ciência Todo Dia"
+          duracao: "8 min"
+          url: "https://www.youtube.com/watch?v=USGENeYkBd4"
+          pergunta: "Por volta de 1:30, o vídeo dá um exemplo do dia a dia para mostrar o absurdo da catástrofe do ultravioleta. Qual é? E em 4:11, que luz e que metal ele usa para mostrar que intensidade não basta?"
+
+  - numero: 11
+    capitulo: 10
+    titulo: "Um fóton tem massa zero. Como ele pode empurrar um elétron?"
+    data_entrega: ""       # prazo da VAV e da DALET desta semana
+    entrega:
+      vav: ""              # link de entrega da VAV
+      dalet: ""            # link de entrega da DALET
+    topicos:
+      - "Raios X: produção e espectro"
+      - "Difração de raios X e lei de Bragg"
+      - "Efeito Compton"
+      - "Momento do fóton e pressão de radiação"
+    experimento: "Atividade – Refazer a análise de Compton"
+    resumo: |
+      O eletromagnetismo clássico já sabia que a luz carrega momento (pressão de radiação). O que ele não explica é o resultado de Compton, em 1923: raios X espalhados por elétrons saem com comprimento de onda maior, e tanto maior quanto maior o ângulo.
+
+      Compton tratou o raio X como uma partícula de energia hf e momento h/λ, numa colisão elástica com um elétron, e a previsão bateu com os dados. O fóton tem momento sem ter massa porque, na relatividade, E² = (pc)² + (mc²)², e com m = 0 sobra E = pc.
+
+      O deslocamento Compton é de poucos picômetros, por isso só aparece com raios X e gama. O comprimento de onda dos raios X é medido com um cristal como rede de difração (lei de Bragg). A atividade da semana é ajustar dados simulados, que imitam o experimento de 1923, para obter a massa do elétron.
+    formulas:              # LaTeX, entre aspas simples
+      - 'p = \frac{h}{\lambda} = \frac{E}{c}'
+      - '\lambda'' - \lambda = \frac{h}{m_e c}\,(1 - \cos\theta)'
+      - '2d\,\operatorname{sen}\theta = n\lambda'
+    videos:
+      vav:
+        - codigo: "V.1.11"
+          titulo: "Física Moderna - Aula 20: Efeito Compton"
+          canal: "Física Quântica em Ação (IFSC-USP)"
+          duracao: "36 min"
+          url: "https://www.youtube.com/watch?v=6G-aeb0XB1Q"
+          pergunta: "Por volta de 29:45, o professor dá um valor para o comprimento de onda Compton. Qual é, e por que isso explica o uso de raios X no experimento?"
+        - codigo: "V.2.11"
+          titulo: "Aula 18 – Difração de Raios X e Lei de Bragg"
+          canal: "Explica Professor!"
+          duracao: "18 min"
+          url: "https://www.youtube.com/watch?v=uUogWv44yDU"
+          pergunta: "Em dois momentos o professor diz o nome errado do feixe que incide na amostra. Que nome ele usa, qual seria o correto, e qual o papel real dos elétrons?"
+      dalet:
+        - codigo: "D.1.11"
+          titulo: "ENTRAMOS num ACELERADOR de PARTÍCULAS: um dos MAIS AVANÇADOS do MUNDO"
+          canal: "Manual do Mundo"
+          duracao: "13 min"
+          url: "https://www.youtube.com/watch?v=l4qE_9b_wPA"
+          pergunta: "Entre 3:53 e 5:13, quantas voltas cada pacote de elétrons dá no Booster, qual o comprimento do anel e quanto tempo leva esse trajeto?"
+
+  - numero: 12
+    capitulo: 11
+    titulo: "Por onde passa um elétron que atravessa duas fendas?"
+    data_entrega: ""       # prazo da VAV e da DALET desta semana
+    entrega:
+      vav: ""              # link de entrega da VAV
+      dalet: ""            # link de entrega da DALET
+    topicos:
+      - "Hipótese de de Broglie"
+      - "Experimento de Davisson-Germer"
+      - "Dualidade onda-partícula e a fenda dupla com elétrons"
+      - "Princípio da incerteza de Heisenberg"
+    experimento: "E9 – Apertar a luz numa fenda (Δx·Δp)"
+    resumo: |
+      Elétrons disparados um de cada vez contra duas fendas chegam à tela como pontinhos, como partículas. Mas, depois de milhares, os pontinhos formam franjas de interferência. Para a física clássica, bolinhas fariam só duas manchas.
+
+      Em 1924, de Broglie propôs que partículas também se comportam como onda, com λ = h/p. Em 1927, Davisson e Germer viram elétrons difratando num cristal de níquel no ângulo previsto. O elétron é um objeto quântico: propaga-se como onda e é detectado como partícula. Tentar saber por qual fenda ele passou destrói as franjas.
+
+      Um preço disso é o princípio da incerteza: apertar a onda numa fenda estreita (Δx pequeno) faz ela se espalhar mais ao sair (Δp grande). No experimento, a mancha central de difração de um laser alarga quando a fenda estreita, e o mesmo arranjo mede a espessura de um fio de cabelo.
+    formulas:              # LaTeX, entre aspas simples
+      - '\lambda = \frac{h}{p}'
+      - '\lambda_{\text{elétron}} \approx \frac{1{,}226}{\sqrt{V}}\ \mathrm{nm}'
+      - 'W \approx \frac{2\lambda L}{a}'
+      - '\Delta x\,\Delta p \geq \frac{\hbar}{2}'
+    videos:
+      vav:
+        - codigo: "V.1.12"
+          titulo: "Física Quântica e o experimento da dupla fenda (parte 1)"
+          canal: "FÍSICA Prof. Daniel"
+          duracao: "15 min"
+          url: "https://www.youtube.com/watch?v=84Bhoyo2yCM"
+          pergunta: "Entre 9:20 e 10:25, de que universidade são as imagens da dupla fenda com elétrons e que argumento o professor usa para dizer que o elétron não interfere consigo mesmo?"
+        - codigo: "V.2.12"
+          titulo: "Double-slit interference pattern from the Hitachi experiment (elétrons um a um)"
+          canal: "ruslanmv (cópia do vídeo da Hitachi)"
+          duracao: "1 min"
+          url: "https://www.youtube.com/watch?v=PanqoHa_B6c"
+          pergunta: "Entre 0:52 e 1:05, quanto tempo durou de verdade o experimento mostrado, e em que direção aparecem as franjas em relação ao biprisma?"
+          idioma: "EN"
+          obs: "sem narração"
+      dalet:
+        - codigo: "D.1.12"
+          titulo: "O Princípio da Incerteza Explicado"
+          canal: "Ciência Todo Dia"
+          duracao: "11 min"
+          url: "https://www.youtube.com/watch?v=DzfU9Xtu2-A"
+          pergunta: "Entre 6:04 e 6:45, que exemplo do dia a dia o vídeo usa para explicar média e desvio padrão, e quais números aparecem?"
+
+  - numero: 13
+    capitulo: 12
+    titulo: "Por que a cenoura é laranja?"
+    data_entrega: ""       # prazo da VAV e da DALET desta semana
+    entrega:
+      vav: ""              # link de entrega da VAV
+      dalet: ""            # link de entrega da DALET
+    topicos:
+      - "A função de onda e sua interpretação"
+      - "Equação de Schrödinger"
+      - "Partícula na caixa: níveis quantizados"
+      - "Moléculas conjugadas, corantes e pontos quânticos"
+    experimento: "E10 – O espectro dos corantes de cozinha"
+    resumo: |
+      A cor da cenoura vem do betacaroteno, uma molécula comprida que absorve luz azul. Para a física clássica, um elétron preso numa molécula poderia ter qualquer energia e absorver qualquer cor, sem faixas preferidas.
+
+      Se o elétron é uma onda presa numa região de tamanho L, só cabem ondas estacionárias, como numa corda de violão. Cada onda permitida tem uma energia, e as energias formam uma escada. A molécula só absorve o fóton cuja energia é um degrau dessa escada. Caixa maior, degraus menores, luz absorvida mais vermelha.
+
+      É o modelo da partícula na caixa, o primeiro problema resolvido com a equação de Schrödinger. Os N elétrons π da molécula ocupam os níveis de dois em dois, e o fóton leva um elétron do último nível cheio ao primeiro vazio. No experimento, você vê onde cada corante de cozinha absorve e estima o tamanho da "caixa".
+    formulas:              # LaTeX, entre aspas simples
+      - 'E_n = \frac{n^2 h^2}{8 m_e L^2}'
+      - '\Delta E = \frac{(N+1)\,h^2}{8 m_e L^2} = \frac{hc}{\lambda}'
+    videos:
+      vav:
+        - codigo: "V.1.13"
+          titulo: "Mecânica Quântica: O poço de potencial infinito (aula longa)"
+          canal: "Cesar Dartora"
+          duracao: "78 min"
+          url: "https://www.youtube.com/watch?v=u0ODY-TwNNc"
+          pergunta: "Por volta de 54:00, o professor compara os níveis do poço infinito com os do átomo de hidrogênio. Como os níveis do hidrogênio dependem de n e quanto vale a constante E₀?"
+        - codigo: "V.2.13"
+          titulo: "O Gato de Schrödinger Explicado"
+          canal: "Ciência Todo Dia"
+          duracao: "10 min"
+          url: "https://www.youtube.com/watch?v=Z4uIBLHs3_E"
+          pergunta: "Por volta de 0:21, qual a chance de o átomo emitir radiação e em quanto tempo? Em 6:25, segundo o vídeo, o que Schrödinger queria mostrar com o gato?"
+      dalet:
+        - codigo: "D.1.13"
+          titulo: "Prêmio Nobel de Química 2023 – O que são Quantum Dots (Pontos Quânticos)?"
+          canal: "Universidade da Química"
+          duracao: "9 min"
+          url: "https://www.youtube.com/watch?v=D77Y6gdXKDE"
+          pergunta: "Por volta de 5:15, o vídeo conta o teste de Louis Brus com sulfeto de cádmio. Quais dois tamanhos de partícula ele comparou e para que lado a absorção das menores se deslocou?"
+
+  - numero: 14
+    capitulo: 13
+    titulo: "Como um elétron atravessa uma parede que não tem energia para pular?"
+    data_entrega: ""       # prazo da VAV e da DALET desta semana
+    entrega:
+      vav: ""              # link de entrega da VAV
+      dalet: ""            # link de entrega da DALET
+    topicos:
+      - "Degrau e barreira de potencial"
+      - "Tunelamento quântico"
+      - "Oscilador harmônico quântico"
+      - "Aplicações: microscópio de tunelamento (STM) e decaimento alfa"
+    experimento: "Atividade – Tunelamento da luz e simulação"
+    resumo: |
+      Na mecânica clássica, se a barreira de energia U é maior que a energia E da partícula, a região é proibida e a partícula volta com certeza. Para uma onda, a região proibida não é um muro perfeito: dentro dela a onda decai exponencialmente, mas não zera de uma vez. Se a barreira é fina, sobra um pouco de onda do outro lado.
+
+      A probabilidade de passar cai muito depressa com a espessura e a altura da barreira, mas não é zero. É assim que funcionam a memória flash do pendrive, o decaimento alfa do urânio e o microscópio de tunelamento.
+
+      A luz faz o mesmo: na reflexão interna total, um campo evanescente vaza um pouco para fora, e um meio denso bem próximo "rouba" a luz (reflexão interna total frustrada). Dá para ver com um copo d'água e o dedo. A aula também traz o oscilador harmônico quântico, numa simulação.
+    formulas:              # LaTeX, entre aspas simples
+      - '\kappa = \frac{\sqrt{2m(U - E)}}{\hbar}, \qquad T \approx e^{-2\kappa a}'
+      - 'E_n = \hbar\omega\left(n + \tfrac{1}{2}\right)'
+    videos:
+      vav:
+        - codigo: "V.1.14"
+          titulo: "Barreira de Potencial e o Tunelamento Quântico"
+          canal: "Licenciatura em Física – IFSC Araranguá"
+          duracao: "5 min"
+          url: "https://www.youtube.com/watch?v=E_ekYLEL3HQ"
+          pergunta: "Por volta de 2:10, que objeto e cenário o vídeo usa como analogia clássica da barreira? E, perto de 4:05, o que pode acontecer com um elétron de energia maior que a barreira?"
+        - codigo: "V.2.14"
+          titulo: "Dr. Kapolka Explains Frustrated Total Internal Reflection (tunelamento óptico)"
+          canal: "NPS Physics"
+          duracao: "8 min"
+          url: "https://www.youtube.com/watch?v=VaDA4k_68QI"
+          pergunta: "Por volta de 3:40, de que material são os prismas usados pelo Dr. Kapolka, qual ângulo crítico ele calcula e qual o comprimento de onda das micro-ondas?"
+          idioma: "EN"
+      dalet:
+        - codigo: "D.1.14"
+          titulo: "Cientistas com descobertas em mecânica quântica ganham Nobel de Física (2025)"
+          canal: "CNN Brasil"
+          duracao: "1 min"
+          url: "https://www.youtube.com/watch?v=geHWnQO1QbE"
+          pergunta: "No plantão da CNN, que horário o apresentador anuncia no ar, qual valor aproximado do prêmio ele cita e a qual universidade diz que os três são filiados?"
+
+  - numero: 15
+    capitulo: 14
+    titulo: "Por que as lâmpadas de rua antigas eram amarelas e as de praça, azuladas?"
+    data_entrega: ""       # prazo da VAV e da DALET desta semana
+    entrega:
+      vav: ""              # link de entrega da VAV
+      dalet: ""            # link de entrega da DALET
+    topicos:
+      - "Espectros atômicos e a fórmula de Rydberg"
+      - "Modelo de Bohr"
+      - "O átomo de hidrogênio e os números quânticos"
+      - "Spin, princípio de Pauli e tabela periódica"
+    experimento: "E11 – O espectro das lâmpadas"
+    resumo: |
+      Cada gás brilha com cores próprias: o sódio, amarelo; o mercúrio, branco-azulado; o neon, vermelho-alaranjado. No modelo de Rutherford, o elétron em órbita irradiaria sem parar e cairia no núcleo em cerca de 10⁻¹¹ s. A física clássica não explica nem as linhas nem por que os átomos existem.
+
+      Bohr, em 1913: o elétron só ocupa certas órbitas, com energias fixas, e só emite quando salta de uma para outra, com um fóton de energia igual à diferença. As cores de um gás são os degraus da escada de energia dos seus átomos. O modelo acerta o hidrogênio e falha nos outros átomos, mas a ideia de níveis discretos sobrevive na mecânica quântica completa.
+
+      A série de Balmer do hidrogênio cai no visível: 656,3 nm, 486,1 nm, 434,0 nm e 410,2 nm. No experimento, o espectroscópio de CD mede as linhas de mercúrio, sódio e neon e as compara com o espectro contínuo de uma incandescente.
+    formulas:              # LaTeX, entre aspas simples
+      - 'E_n = -\frac{13{,}6\ \mathrm{eV}}{n^2}'
+      - '\frac{1}{\lambda} = R\left(\frac{1}{n_f^2} - \frac{1}{n_i^2}\right)'
+    videos:
+      vav:
+        - codigo: "V.1.15"
+          titulo: "FM11 - Átomo de Hidrogênio I"
+          canal: "Edward Física"
+          duracao: "13 min"
+          url: "https://www.youtube.com/watch?v=4WnaD3QfjM8"
+          pergunta: "Por volta de 5:20, que valor o professor dá para a velocidade do elétron na órbita n = 1 e como ela muda com n? Perto de 7:00, como ele justifica o sinal negativo da energia?"
+        - codigo: "V.2.15"
+          titulo: "Spectrum Demo: Continuous and Emission"
+          canal: "Physics Demos"
+          duracao: "7 min"
+          url: "https://www.youtube.com/watch?v=oae5fa-f0S0"
+          pergunta: "Por volta de 0:44, o professor diz quantas linhas por polegada tem a rede de difração usada? E, no hidrogênio (~5:01), qual linha fica mais longe da imagem central?"
+          idioma: "EN"
+      dalet:
+        - codigo: "D.1.15"
+          titulo: "12 - O nascimento da espectroscopia (Espectro de linhas)"
+          canal: "Guia Acadêmico"
+          duracao: "20 min"
+          url: "https://www.youtube.com/watch?v=NsKsKrSMmQU"
+          pergunta: "Por volta de 1:30, quantas linhas escuras Fraunhofer encontrou no espectro solar em 1814? E quais dois elementos Bunsen e Kirchhoff descobriram por espectroscopia (~7:36)?"
+
+  - numero: 16
+    capitulo: 15
+    titulo: "Como um diodo de 10 centavos vira termômetro?"
+    data_entrega: ""       # prazo da VAV e da DALET desta semana
+    entrega:
+      vav: ""              # link de entrega da VAV
+      dalet: ""            # link de entrega da DALET
+    topicos:
+      - "Bandas de energia: condutores, isolantes e semicondutores"
+      - "Dopagem tipo n e tipo p"
+      - "Junção pn, diodo e LED"
+      - "Laser e célula solar"
+    experimento: "E12 – O gap do silício numa xícara de água quente"
+    resumo: |
+      O cobre conduz pior quando esquenta; o silício puro conduz melhor. O modelo clássico de Drude não explica isso, nem por que alguns sólidos são isolantes.
+
+      Num cristal, os níveis de energia dos átomos se juntam em bandas. Num metal, a banda de cima está pela metade e os elétrons se movem com facilidade. Num semicondutor, a banda de valência está cheia e a de condução vazia, separadas pelo gap. Só conduzem os elétrons que a agitação térmica joga por cima do gap, e esse número cresce muito com a temperatura. Dopar o silício com fósforo (tipo n) ou boro (tipo p) e juntar os dois dá o diodo, o LED do capítulo 8 e o detector do capítulo 9.
+
+      Com corrente fixa, a tensão de um diodo cai cerca de 2 mV por grau, quase em linha reta; extrapolada para 0 K, tende ao gap. No experimento, um diodo numa xícara de água quente dá o gap do silício.
+    formulas:              # LaTeX, entre aspas simples
+      - 'n_i \propto T^{3/2}\,e^{-E_g/2kT}'
+      - 'V(T) \approx \frac{E_g}{e} - \beta\,T, \qquad \beta \approx 2\ \mathrm{mV/K}'
+    videos:
+      vav:
+        - codigo: "V.1.16"
+          titulo: "Junção PN e o Diodo Não Polarizado"
+          canal: "Clenilson Silveira"
+          duracao: "14 min"
+          url: "https://www.youtube.com/watch?v=yCph0b8eZ6w"
+          pergunta: "Na animação (~8:10–8:45), que cores representam as lacunas, os elétrons livres e a junção? E qual barreira o professor dá para o silício (~12:40)?"
+        - codigo: "V.2.16"
+          titulo: "COMO FUNCIONA O LASER"
+          canal: "Denis Wiener"
+          duracao: "10 min"
+          url: "https://www.youtube.com/watch?v=GHLPSY4gHpc"
+          pergunta: "Por volta de 5:34, o professor monta um laser num tubo. O que vai em cada ponta do tubo e o que vai dentro? Que uso industrial ele cita em 7:43?"
+      dalet:
+        - codigo: "D.1.16"
+          titulo: "Como funcionam as células solares? Uma conversa sobre semicondutores e o efeito fotovoltaico"
+          canal: "Meu Orbital"
+          duracao: "31 min"
+          url: "https://www.youtube.com/watch?v=wxzJdF7qyH8"
+          pergunta: "Perto de 29:25, de que material o apresentador diz que são feitas as células solares comerciais de 'primeira geração'? Cite duas estratégias de pesquisa que ele lista para aumentar a eficiência."
+
+  - numero: 17
+    capitulo: 16
+    titulo: "Tem radiação no saleiro?"
+    data_entrega: ""       # prazo da VAV e da DALET desta semana
+    entrega:
+      vav: ""              # link de entrega da VAV
+      dalet: ""            # link de entrega da DALET
+    topicos:
+      - "O núcleo: composição, energia de ligação"
+      - "Decaimentos alfa, beta e gama"
+      - "Meia-vida e datação"
+      - "Dose e proteção radiológica"
+    experimento: "E13 – Câmara de nuvens; E14 – Contador Geiger com sal light"
+    resumo: |
+      O sal light troca parte do cloreto de sódio por cloreto de potássio, e uma pequena fração de todo potássio natural é radioativa. O saleiro, a banana e o seu próprio corpo são fontes radioativas.
+
+      Para o século XIX, o átomo era eterno e a física, determinista. O núcleo, descoberto por Rutherford em 1911, é feito de prótons e nêutrons presos pela força forte. Núcleos instáveis decaem, soltando partícula alfa, beta ou gama. O momento de cada decaimento é imprevisível; só a probabilidade por unidade de tempo é fixa, e com bilhões de núcleos isso vira uma lei exponencial precisa. A energia vem da massa, por E = mc².
+
+      Numa contagem de N eventos ao acaso, a incerteza é √N: para 3% de precisão, é preciso contar uns 1000. A aula tem estações em rodízio, com a câmara de nuvens e a contagem da radiação do sal light.
+    formulas:              # LaTeX, entre aspas simples
+      - 'N(t) = N_0\,e^{-\lambda t}'
+      - 'T_{1/2} = \frac{\ln 2}{\lambda}, \qquad A = \lambda N'
+    videos:
+      vav:
+        - codigo: "V.1.17"
+          titulo: "RADIOATIVIDADE: instabilidade, níveis de radiação e decaimento"
+          canal: "Curso Enem Gratuito"
+          duracao: "9 min"
+          url: "https://www.youtube.com/watch?v=MMAxmzwIdaU"
+          pergunta: "A aula usa um elemento como exemplo para cada tipo de emissão (alfa, beta e gama). Quais são os três elementos e qual deles muda para protactínio?"
+        - codigo: "V.2.17"
+          titulo: "Experimento da Câmara de Nuvens!"
+          canal: "RADIAÇÃO PARA LEIGOS"
+          duracao: "2 min"
+          url: "https://www.youtube.com/watch?v=dpnY4QWUCJA"
+          pergunta: "No vídeo a câmara de nuvens é testada com duas fontes radioativas. Quais são elas e qual deixou rastros menos intensos?"
+      dalet:
+        - codigo: "D.1.17"
+          titulo: "38 anos do Césio-137: a tragédia que marcou Goiás e o Brasil"
+          canal: "Tv Mais Goiás"
+          duracao: "29 min"
+          url: "https://www.youtube.com/watch?v=HaK0-sv-IXI"
+          pergunta: "Ao chegar ao Estádio Olímpico, o jornalista Carlos Magno descreve o que estava montado no gramado e o que os técnicos da CNEN faziam com as pessoas na fila. O que ele conta?"
+
+  - numero: 18
+    tipo: prova
+    titulo: "Prova P2, Relatório R2, Seminário e recuperações"
+    data_prova: ""
+    data_entrega: ""       # prazo do Relatório R2, se quiser mostrar
+    texto: |
+      **Prova P2**, sobre os capítulos 9 a 16. Entrega do **Relatório R2**,
+      sobre um dos experimentos E8 a E14, e **Seminário**.
+
+      Semana de recuperações e atividades finais: quem tem VAV ou DALET
+      pendente pode refazer e entregar no formulário da semana correspondente.
+      Não há vídeos novos nesta semana.
+
